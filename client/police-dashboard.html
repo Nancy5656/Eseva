@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Admin | Cop-Friendly eSeva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+</head>
+<body class="bg-dark min-h-screen font-sans text-slate-200 relative overflow-hidden">
+    
+    <!-- Animated Breathing Background -->
+    <div class="animated-bg"></div>
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 glass border-r border-white/5 flex flex-col z-20 m-4 rounded-[2rem] overflow-hidden">
+            <div class="p-8 border-b border-white/5 flex flex-col items-center justify-center gap-4 relative">
+                <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/10 to-transparent pointer-events-none"></div>
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-[0_0_20px_rgba(255,0,234,0.4)] border border-white/20 transform rotate-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-black tracking-widest text-white uppercase text-center drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">H.Q. Node</h2>
+            </div>
+            <nav class="flex-1 p-6 space-y-3">
+                <a href="#" class="flex items-center gap-3 bg-gradient-to-r from-cyan-500/20 to-transparent text-cyan-300 px-5 py-4 rounded-2xl border border-cyan-500/30 transition-all hover-scale shadow-[0_0_15px_rgba(0,243,255,0.1)] font-bold tracking-wider uppercase text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                    Dashboard
+                </a>
+            </nav>
+            <div class="p-6 border-t border-white/5">
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-red-900/30 border border-red-500/50 hover:bg-red-600 text-white font-bold py-4 rounded-2xl transition-all shadow-[0_0_15px_rgba(255,0,0,0.2)] hover:shadow-[0_0_25px_rgba(255,0,0,0.4)] tracking-wider">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    DISCONNECT
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto flex flex-col pb-10 custom-scrollbar relative z-10">
+            
+            <!-- Topbar -->
+            <header class="glass-panel border-b border-cyan-500/20 px-10 py-5 flex justify-between items-center z-10 sticky top-0 mx-4 mt-4 rounded-2xl shadow-[0_4px_30px_rgba(0,243,255,0.05)]">
+                <h1 class="text-3xl font-black text-white tracking-widest uppercase">Control Center</h1>
+                <div class="flex items-center gap-4">
+                    <div id="sosAlertBadge" class="hidden relative animate-bounce text-red-400 bg-red-900/40 px-3 py-1 rounded-full font-bold text-sm border border-red-500/50 shadow-lg shadow-red-500/20">
+                        🚨 ACTIVE SOS ALERT
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-blue-900 rounded-full flex items-center justify-center text-blue-300 font-bold border border-blue-700">
+                            A
+                        </div>
+                        <span id="userNameDisplay" class="font-medium text-slate-300">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8 max-w-7xl mx-auto w-full space-y-8 animate-fade-in">
+                
+                <!-- Stats Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="glass p-8 rounded-3xl shadow-[0_0_20px_rgba(0,243,255,0.1)] border-b-4 border-b-cyan-400 hover-lift relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-cyan-400/5 transition-opacity opacity-0 group-hover:opacity-100"></div>
+                        <p class="text-xs font-bold text-cyan-200 mb-2 tracking-widest uppercase">Total Logs</p>
+                        <h3 id="statTotal" class="text-5xl font-black text-white drop-shadow-[0_0_8px_rgba(0,243,255,0.5)]">0</h3>
+                    </div>
+                    <div class="glass p-8 rounded-3xl shadow-[0_0_20px_rgba(255,251,0,0.1)] border-b-4 border-b-yellow-400 hover-lift relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-yellow-400/5 transition-opacity opacity-0 group-hover:opacity-100"></div>
+                        <p class="text-xs font-bold text-yellow-200 mb-2 tracking-widest uppercase">Pending</p>
+                        <h3 id="statPending" class="text-5xl font-black text-yellow-400 drop-shadow-[0_0_8px_rgba(255,251,0,0.5)]">0</h3>
+                    </div>
+                    <div class="glass p-8 rounded-3xl shadow-[0_0_20px_rgba(255,0,234,0.1)] border-b-4 border-b-pink-500 hover-lift relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-pink-500/5 transition-opacity opacity-0 group-hover:opacity-100"></div>
+                        <p class="text-xs font-bold text-pink-200 mb-2 tracking-widest uppercase">In Progress</p>
+                        <h3 id="statInProgress" class="text-5xl font-black text-pink-400 drop-shadow-[0_0_8px_rgba(255,0,234,0.5)]">0</h3>
+                    </div>
+                    <div class="glass p-8 rounded-3xl shadow-[0_0_20px_rgba(0,255,136,0.1)] border-b-4 border-b-green-400 hover-lift relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-green-400/5 transition-opacity opacity-0 group-hover:opacity-100"></div>
+                        <p class="text-xs font-bold text-green-200 mb-2 tracking-widest uppercase">Resolved</p>
+                        <h3 id="statResolved" class="text-5xl font-black text-green-400 drop-shadow-[0_0_8px_rgba(0,255,136,0.5)]">0</h3>
+                    </div>
+                </div>
+
+                <!-- SOS Alerts Section -->
+                <div id="sosSection" class="hidden">
+                    <h2 class="text-xl font-bold text-red-500 mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        Emergency Alerts (Action Required)
+                    </h2>
+                    <div id="sosList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Complaints Management -->
+                <div class="glass overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+                    <div class="p-8 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6 relative">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500"></div>
+                        <h2 class="text-2xl font-black text-white tracking-widest uppercase">System Registry</h2>
+                        
+                        <div class="flex gap-4 w-full sm:w-auto">
+                            <select id="filterStatus" class="input-field !py-3 text-sm max-w-[200px] !mt-0 font-bold tracking-wide" onchange="loadComplaints()">
+                                <option value="">ALL LOGS</option>
+                                <option value="Pending">PENDING</option>
+                                <option value="In Progress">IN PROGRESS</option>
+                                <option value="Resolved">RESOLVED</option>
+                            </select>
+                            <button onclick="loadComplaints()" class="bg-white/10 border border-white/20 text-white hover:bg-white/20 px-6 py-3 rounded-xl shadow-lg text-sm font-bold tracking-widest uppercase transition-all hover-scale">
+                                SYNCHRONIZE
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900/50 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-700">
+                                    <th class="p-4 font-semibold">Citizen / Date</th>
+                                    <th class="p-4 font-semibold">Type & Details</th>
+                                    <th class="p-4 font-semibold">Location</th>
+                                    <th class="p-4 font-semibold text-center">Status</th>
+                                    <th class="p-4 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminComplaintsList" class="divide-y divide-slate-700/50 bg-slate-800">
+                                <tr><td colspan="5" class="p-8 text-center text-slate-400">Loading registry...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-50 flex items-center justify-center p-4">
+        <div class="glass rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all border border-cyan-500/30">
+            <div class="p-8 text-center border-b border-white/10 relative">
+                <div class="absolute top-0 left-0 w-32 h-32 bg-cyan-600/20 blur-3xl rounded-full"></div>
+                <h3 class="text-2xl font-black text-white tracking-widest uppercase relative z-10">Modify Protocol</h3>
+                <p class="text-sm text-cyan-200 mt-2 font-medium relative z-10">Update log priority standing.</p>
+            </div>
+            <div class="p-8 relative z-10">
+                <input type="hidden" id="modalComplaintId">
+                <label class="block text-sm font-bold text-slate-300 mb-2 tracking-widest uppercase">Target Status</label>
+                <select id="newStatus" class="input-field font-bold tracking-wide uppercase mb-8">
+                    <option value="Pending">PENDING</option>
+                    <option value="In Progress">IN PROGRESS</option>
+                    <option value="Resolved">RESOLVED</option>
+                </select>
+                <div class="flex gap-4 justify-end">
+                    <button onclick="closeModal()" class="flex-1 px-4 py-3 text-slate-200 bg-white/10 hover:bg-white/20 rounded-xl font-bold transition-colors backdrop-blur-sm border border-white/5 uppercase tracking-widest">Abort</button>
+                    <button onclick="updateStatus()" class="flex-1 px-4 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white hover:from-cyan-400 hover:to-purple-400 rounded-xl font-bold shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all hover-scale uppercase tracking-widest">Execute</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Admin
+        document.addEventListener('DOMContentLoaded', () => {
+            const policeAuth = localStorage.getItem('policeAuth');
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+
+            // Allow access if policeAuth is set OR if logged in as admin
+            if (policeAuth === 'true' || (token && role === 'admin')) {
+                document.getElementById('userNameDisplay').textContent = 'Police Officer';
+                loadComplaints();
+                loadSOSAlerts();
+                
+                // Poll for new SOS every 30s
+                setInterval(loadSOSAlerts, 30000);
+            } else {
+                window.location.href = 'index.html';
+                return;
+            }
+        });
+
+        // Status Colors Utility
+        const getStatusBadge = (status) => {
+            switch(status) {
+                case 'Pending': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/50 shadow-[0_0_10px_rgba(255,251,0,0.2)] tracking-wider uppercase">Pending</span>';
+                case 'In Progress': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_10px_rgba(0,243,255,0.2)] tracking-wider uppercase">In Progress</span>';
+                case 'Resolved': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-green-500/20 text-green-300 border border-green-500/50 shadow-[0_0_10px_rgba(0,255,136,0.2)] tracking-wider uppercase">Resolved</span>';
+                default: return `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600 tracking-wider uppercase">${status}</span>`;
+            }
+        };
+
+        let allComplaintsData = [];
+
+        // Load Complaints
+        async function loadComplaints() {
+            const list = document.getElementById('adminComplaintsList');
+            const statusFilter = document.getElementById('filterStatus').value;
+            let url = '/complaints';
+            if (statusFilter) url += `?status=${statusFilter}`;
+            
+            try {
+                list.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-400"><svg class="animate-spin h-6 w-6 mx-auto text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg></td></tr>';
+                
+                const complaints = await apiCall(url);
+                allComplaintsData = complaints; // Cache for stats if not filtered
+                
+                updateStats(complaints, statusFilter === '');
+
+                if (complaints.length === 0) {
+                    list.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-500 italic">No complaints found.</td></tr>`;
+                    return;
+                }
+
+                list.innerHTML = complaints.map(c => `
+                    <tr class="hover:bg-cyan-500/10 transition-colors group">
+                        <td class="p-6">
+                            <div class="font-black text-white text-lg tracking-wide group-hover:text-cyan-300 transition-colors">${c.userId ? c.userId.name : 'Unknown User'}</div>
+                            <div class="text-sm font-bold text-pink-400 mt-1 tracking-wider">${new Date(c.createdAt).toLocaleDateString()}</div>
+                        </td>
+                        <td class="p-6">
+                            <div class="font-black text-slate-200 tracking-wide">${c.complaintType}</div>
+                            <div class="text-sm text-slate-400 mt-2 max-w-xs truncate font-medium" title="${c.description}">${c.description}</div>
+                            <div class="text-xs text-cyan-200/50 mt-2 flex items-center gap-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg> ${c.contact}</div>
+                        </td>
+                        <td class="p-6">
+                            <div class="text-sm font-bold text-slate-300 flex items-start gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pink-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                <span>${c.location}</span>
+                            </div>
+                        </td>
+                        <td class="p-6 text-center">
+                            ${getStatusBadge(c.status)}
+                        </td>
+                        <td class="p-6 text-right">
+                            <button onclick="openModal('${c._id}', '${c.status}')" class="text-cyan-400 font-bold tracking-widest text-xs uppercase border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-500/20 px-4 py-2 rounded-xl transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)] hover:shadow-[0_0_20px_rgba(0,243,255,0.3)]">
+                                OVERRIDE
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-red-500">Error: ${error.message}</td></tr>`;
+            }
+        }
+
+        function updateStats(data, updateAll) {
+            if(!updateAll) return; // Only process full dataset for stats
+            
+            const total = data.length;
+            const pending = data.filter(c => c.status === 'Pending').length;
+            const inProgress = data.filter(c => c.status === 'In Progress').length;
+            const resolved = data.filter(c => c.status === 'Resolved').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statInProgress').textContent = inProgress;
+            document.getElementById('statResolved').textContent = resolved;
+        }
+
+        // SOS Alerts Handling
+        async function loadSOSAlerts() {
+            try {
+                const alerts = await apiCall('/sos');
+                const section = document.getElementById('sosSection');
+                const list = document.getElementById('sosList');
+                const badge = document.getElementById('sosAlertBadge');
+
+                // Filter alerts from last 24 hours
+                const recentAlerts = alerts.filter(a => {
+                    const diffTime = Math.abs(new Date() - new Date(a.createdAt));
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                    return diffDays <= 1;
+                });
+
+                if (recentAlerts.length > 0) {
+                    section.classList.remove('hidden');
+                    badge.classList.remove('hidden');
+                    
+                    list.innerHTML = recentAlerts.map(a => `
+                        <div class="glass border border-red-500/50 rounded-2xl p-6 shadow-[0_0_30px_rgba(255,0,0,0.3)] relative overflow-hidden flex flex-col group">
+                            <div class="absolute inset-0 bg-red-600/10 pointer-events-none transition-opacity opacity-0 group-hover:opacity-100"></div>
+                            <div class="flex justify-between items-start mb-4 relative z-10">
+                                <h4 class="font-black text-red-500 text-xl tracking-widest uppercase drop-shadow-[0_0_5px_rgba(255,0,0,0.5)]">SOS ACTIVE</h4>
+                                <span class="text-xs font-black text-red-300 bg-red-900/80 border border-red-500/50 px-3 py-1.5 rounded-xl uppercase tracking-wider">${new Date(a.createdAt).toLocaleTimeString()}</span>
+                            </div>
+                            <div class="space-y-2 text-sm text-red-200 font-bold relative z-10">
+                                <p><span class="text-red-400 uppercase tracking-widest text-xs border-b border-red-500/30 pb-0.5 inline-block mb-1">Entity</span><br/> ${a.userId ? a.userId.name : 'Unknown'} ${a.userId && a.userId.contact ? `(${a.userId.contact})` : ''}</p>
+                                <div class="mt-4 pt-4 border-t border-red-500/30">
+                                    <a href="https://maps.google.com/?q=${a.location.latitude},${a.location.longitude}" target="_blank" class="flex items-center gap-2 uppercase tracking-widest text-xs bg-red-600/20 w-fit px-4 py-2 rounded-xl text-white hover:bg-red-500/40 hover:shadow-[0_0_15px_rgba(255,0,0,0.4)] transition-all border border-red-500/50 border-dashed">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                        Track Location
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    section.classList.add('hidden');
+                    badge.classList.add('hidden');
+                }
+            } catch (error) {
+                console.error("Failed to load SOS alerts", error);
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('statusModal');
+        
+        function openModal(id, currentStatus) {
+            document.getElementById('modalComplaintId').value = id;
+            document.getElementById('newStatus').value = currentStatus;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        async function updateStatus() {
+            const id = document.getElementById('modalComplaintId').value;
+            const status = document.getElementById('newStatus').value;
+            
+            try {
+                await apiCall(`/complaints/${id}`, 'PUT', { status });
+                closeModal();
+                loadComplaints(); // Refresh data
+            } catch (error) {
+                alert('Failed to update status: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

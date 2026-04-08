@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Cop-Friendly eSeva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+</head>
+<body class="bg-dark min-h-screen flex items-center justify-center p-4 text-slate-200 relative overflow-hidden">
+    
+    <!-- Animated Breathing Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Geometric Decals -->
+    <div class="absolute top-[10%] left-[20%] w-32 h-32 bg-pink-500/20 rounded-full blur-3xl floating"></div>
+    <div class="absolute bottom-[10%] right-[15%] w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl floating-delayed"></div>
+    <div class="w-full max-w-md animate-fade-in">
+        <div class="text-center mb-8 relative z-10">
+            <h1 class="text-4xl font-black text-white tracking-tight" style="text-shadow: 0 0 15px rgba(255,255,255,0.3)"><a href="index.html">eSeva <span class="text-gradient-gold">Portal</span></a></h1>
+            <p class="text-cyan-200 mt-2 font-medium">Establish New Credentials</p>
+        </div>
+
+        <div class="glass p-8 rounded-3xl shadow-2xl relative z-10 border-t border-l border-white/10 hover-lift">
+            <form id="registerForm" class="space-y-5">
+                <div id="errorMsg" class="hidden bg-red-900/40 border border-red-500 text-red-200 p-3 rounded-xl text-sm mb-4 backdrop-blur-sm shadow-[0_0_15px_rgba(255,0,0,0.3)]"></div>
+                
+                <div>
+                    <label for="name" class="block text-sm font-bold text-slate-300 tracking-wider">IDENTIFIER (NAME)</label>
+                    <input type="text" id="name" name="name" required class="input-field" placeholder="Citizen X">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-bold text-slate-300 tracking-wider">EMAIL SEQUENCE</label>
+                    <input type="email" id="email" name="email" required class="input-field" placeholder="citizen@node.gov">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-bold text-slate-300 tracking-wider">ACCESS KEY</label>
+                    <input type="password" id="password" name="password" required class="input-field" placeholder="••••••••">
+                </div>
+                
+                <div>
+                    <label for="role" class="block text-sm font-bold text-slate-300 tracking-wider">NODE ASSIGNMENT</label>
+                    <select id="role" name="role" class="input-field cursor-pointer">
+                        <option value="user" class="text-slate-900 font-bold">Standard Citizen</option>
+                    </select>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full btn-primary font-bold text-lg hover-scale">
+                        <span id="btnText">INITIALIZE</span>
+                        <svg id="loadingSpinner" class="animate-spin hidden h-5 w-5 ml-3 text-white absolute right-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center text-sm text-slate-400 font-medium">
+                Active node? <a href="login.html" class="font-bold text-cyan-400 hover:text-pink-400 transition-colors drop-shadow-[0_0_8px_rgba(0,243,255,0.5)]">Authenticate</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('loadingSpinner');
+            const errorMsg = document.getElementById('errorMsg');
+            
+            btnText.textContent = 'INITIALIZING...';
+            spinner.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+
+            try {
+                const response = await apiCall('/auth/register', 'POST', { name, email, password, role });
+                
+                if (response.token) {
+                    localStorage.setItem('token', response.token);
+                    localStorage.setItem('user', JSON.stringify(response));
+                    localStorage.setItem('role', response.role);
+                    
+                    if (response.role === 'admin') {
+                        window.location.href = 'police-dashboard.html';
+                    } else {
+                        window.location.href = 'citizen-dashboard.html';
+                    }
+                } else {
+                    throw new Error(response.message || 'Registration failed');
+                }
+            } catch (error) {
+                errorMsg.textContent = error.message;
+                errorMsg.classList.remove('hidden');
+            } finally {
+                btnText.textContent = 'INITIALIZE';
+                spinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

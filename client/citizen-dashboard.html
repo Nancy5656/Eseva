@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard | Cop-Friendly eSeva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+</head>
+
+<body class="bg-dark min-h-screen text-slate-200 relative overflow-x-hidden">
+    
+    <!-- Animated Breathing Background -->
+    <div class="animated-bg"></div>
+    <div class="fixed top-0 left-0 w-full h-full z-[-1] pointer-events-none">
+        <div class="absolute top-[30%] left-[5%] w-32 h-32 bg-pink-500/10 rounded-full blur-3xl floating"></div>
+        <div class="absolute bottom-[40%] right-[10%] w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl floating-delayed"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-panel border-b border-cyan-500/20 sticky top-0 z-50 shadow-[0_4px_30px_rgba(0,243,255,0.1)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex text-3xl font-black text-white items-center gap-3 drop-shadow-[0_0_10px_rgba(0,243,255,0.3)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-pink-500" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        eSeva <span class="text-sm font-bold text-cyan-400 ml-2 hidden sm:block tracking-widest uppercase bg-cyan-900/40 px-3 py-1 rounded-full border border-cyan-500/30">Citizen Node</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span id="userNameDisplay" class="text-cyan-100 font-bold tracking-wide mt-1"></span>
+                    <button onclick="logout()"
+                        class="text-red-300 hover:text-white font-bold transition-colors bg-red-900/30 hover:bg-red-600 border border-red-500/50 hover:shadow-[0_0_15px_rgba(255,0,0,0.5)] px-4 py-2 rounded-xl">DISCONNECT</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+
+        <!-- Emergency SOS Banner -->
+        <div
+            class="mb-8 p-6 glass-panel border-red-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-r from-red-900/20 to-transparent z-0 pointer-events-none"></div>
+            <div class="relative z-10">
+                <h2 class="text-2xl font-black text-red-400 tracking-wider flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    CRITICAL OVERRIDE (SOS)
+                </h2>
+                <p class="text-red-300 text-sm mt-2 font-medium">Instantly transmit geolocation coordinates to nearest rapid response unit.</p>
+            </div>
+            <button id="sosBtn"
+                class="btn-danger w-full sm:w-auto py-4 px-8 text-lg font-bold rounded-full sos-btn uppercase tracking-wider flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                Send SOS
+            </button>
+            <div id="sosStatus" class="hidden text-sm font-semibold mt-2 sm:mt-0 text-center sm:text-left"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- File e-FIR Form -->
+            <div class="lg:col-span-1 glass p-8 shadow-[0_0_20px_rgba(0,243,255,0.1)] relative group">
+                <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 rounded-[1.5rem] pointer-events-none transition-opacity opacity-0 group-hover:opacity-100"></div>
+                <h3 class="text-2xl font-black text-white mb-6 border-b border-white/10 pb-3 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    Submit Report
+                </h3>
+                <form id="complaintForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300">Complaint Type</label>
+                        <select id="complaintType" required class="input-field mt-1">
+                            <option value="" class="bg-slate-900">Select Category...</option>
+                            <option value="Theft" class="bg-slate-900">Theft</option>
+                            <option value="Assault" class="bg-slate-900">Assault</option>
+                            <option value="Cybercrime" class="bg-slate-900">Cybercrime</option>
+                            <option value="Missing Person" class="bg-slate-900">Missing Person</option>
+                            <option value="Noise Pollution" class="bg-slate-900">Noise Pollution</option>
+                            <option value="Other" class="bg-slate-900">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300">Location of Incident</label>
+                        <input type="text" id="location" required class="input-field mt-1"
+                            placeholder="Full address or landmark">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300">Contact Number</label>
+                        <input type="tel" id="contact" required class="input-field mt-1"
+                            placeholder="Your phone number">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300">Description</label>
+                        <textarea id="description" rows="4" required class="input-field mt-1 resize-none"
+                            placeholder="Provide detailed information regarding the incident..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-primary py-3 rounded-lg font-medium shadow-md">Submit
+                        Complaint</button>
+                    <div id="formMsg" class="hidden text-sm p-3 rounded-lg mt-2 text-center"></div>
+                </form>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="lg:col-span-2 space-y-8">
+
+                <!-- My Complaints -->
+                <div class="glass p-8 relative">
+                    <h3
+                        class="text-2xl font-black text-white mb-6 border-b border-white/10 pb-3 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                            Active Logs
+                        </div>
+                        <button onclick="loadComplaints()"
+                            class="text-sm text-blue-500 hover:text-blue-600 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg> Refresh
+                        </button>
+                    </h3>
+                    <div id="complaintsList" class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                        <div class="text-center py-8 text-slate-500 dark:text-slate-400">Loading complaints...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (checkAuth('user')) {
+                const user = getUserInfo();
+                if (user) document.getElementById('userNameDisplay').textContent = `Welcome, ${user.name}`;
+                loadComplaints();
+                loadFines();
+            }
+        });
+
+        // Status Colors Utility
+        const getStatusBadge = (status) => {
+            switch (status) {
+                case 'Pending': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/50 shadow-[0_0_10px_rgba(255,251,0,0.2)] tracking-wider uppercase">Pending</span>';
+                case 'In Progress': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_10px_rgba(0,243,255,0.2)] tracking-wider uppercase">In Progress</span>';
+                case 'Resolved': return '<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/50 shadow-[0_0_10px_rgba(255,0,234,0.2)] tracking-wider uppercase">Resolved</span>';
+                default: return `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600 tracking-wider uppercase">${status}</span>`;
+            }
+        };
+
+        // Load Complaints
+        async function loadComplaints() {
+            const list = document.getElementById('complaintsList');
+            try {
+                const complaints = await apiCall('/complaints');
+                if (complaints.length === 0) {
+                    list.innerHTML = '<div class="text-center py-8 text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-300 dark:border-slate-600">No complaints filed yet.</div>';
+                    return;
+                }
+
+                list.innerHTML = complaints.map(c => `
+                    <div class="glass-panel p-5 rounded-2xl hover-lift border-l-4 border-l-cyan-500 group">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-black text-white text-lg tracking-wide group-hover:text-cyan-300 transition-colors">${c.complaintType}</h4>
+                            ${getStatusBadge(c.status)}
+                        </div>
+                        <p class="text-slate-300 font-medium text-sm mb-4">${c.description}</p>
+                        <div class="flex justify-between items-center text-xs text-slate-400 font-bold bg-black/20 p-3 rounded-xl border border-white/5">
+                            <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ${c.location}</span>
+                            <span class="text-pink-400">${new Date(c.createdAt).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<div class="text-red-500 text-center py-4 bg-red-50 rounded-xl border border-red-100">Failed to load complaints: ${error.message}</div>`;
+            }
+        }
+
+        // Handle Complaint Submission
+        document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formMsg = document.getElementById('formMsg');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            const data = {
+                complaintType: document.getElementById('complaintType').value,
+                location: document.getElementById('location').value,
+                contact: document.getElementById('contact').value,
+                description: document.getElementById('description').value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            try {
+                await apiCall('/complaints', 'POST', data);
+                formMsg.textContent = 'Complaint filed successfully!';
+                formMsg.className = 'text-sm p-3 rounded-lg mt-2 text-center bg-green-100 text-green-700 border border-green-200 block';
+                e.target.reset();
+                loadComplaints();
+
+                setTimeout(() => { formMsg.classList.add('hidden'); }, 3000);
+            } catch (error) {
+                formMsg.textContent = error.message;
+                formMsg.className = 'text-sm p-3 rounded-lg mt-2 text-center bg-red-100 text-red-700 border border-red-200 block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Complaint';
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        });
+
+        // Load Fines
+        async function loadFines() {
+            const list = document.getElementById('finesList');
+            try {
+                const fines = await apiCall('/traffic');
+                if (fines.length === 0) {
+                    list.innerHTML = '<div class="text-center py-6 text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-300 dark:border-slate-600">No traffic fines found.</div>';
+                    return;
+                }
+
+                list.innerHTML = fines.map(f => `
+                    <div class="glass-panel p-5 rounded-2xl border-l-[6px] hover-lift group ${f.status === 'Unpaid' ? 'border-l-red-500 shadow-[0_0_15px_rgba(255,0,0,0.1)]' : 'border-l-cyan-500 shadow-[0_0_15px_rgba(0,243,255,0.1)]'}">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-black text-white text-lg tracking-wide">${f.violation}</p>
+                                <p class="text-sm text-slate-400 font-medium mt-1 tracking-wider">${new Date(f.createdAt).toLocaleDateString()}</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="font-black text-2xl text-pink-400 drop-shadow-[0_0_5px_rgba(255,0,234,0.3)]">₹${f.amount}</span>
+                                ${f.status === 'Unpaid'
+                            ? `<button onclick="payFine('${f._id}')" class="btn-primary py-2 px-6 !text-sm">PAY NOW</button>`
+                            : `<span class="bg-cyan-900/30 text-cyan-400 text-xs font-black px-4 py-2 rounded-xl flex items-center gap-2 border border-cyan-500/50 uppercase tracking-widest shadow-[0_0_10px_rgba(0,243,255,0.2)]"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg> SETTLED</span>`
+                        }
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                list.innerHTML = `<div class="text-slate-500 text-center py-4">Failed to load fines.</div>`;
+            }
+        }
+
+        // Mock Pay Fine
+        async function payFine(id) {
+            if (confirm("Proceed to mock payment gateway?")) {
+                try {
+                    await apiCall(`/traffic/${id}/pay`, 'PUT');
+                    alert("Payment successful!");
+                    loadFines();
+                } catch (e) {
+                    alert("Payment failed: " + e.message);
+                }
+            }
+        }
+
+        // Handle SOS Button
+        document.getElementById('sosBtn').addEventListener('click', () => {
+            const statusDiv = document.getElementById('sosStatus');
+            const btn = document.getElementById('sosBtn');
+
+            btn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Getting Location...';
+            btn.classList.add('opacity-80', 'cursor-not-allowed', 'pointer-events-none');
+            statusDiv.className = 'text-center sm:text-left mt-2 block text-blue-600 font-medium';
+            statusDiv.textContent = 'Accessing GPS...';
+
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    async (position) => {
+                        try {
+                            statusDiv.textContent = 'Sending alert to servers...';
+                            const data = {
+                                latitude: position.coords.latitude,
+                                longitude: position.coords.longitude
+                            };
+
+                            await apiCall('/sos', 'POST', data);
+
+                            statusDiv.className = 'text-center sm:text-left mt-2 block text-green-600 font-bold';
+                            statusDiv.textContent = 'SOS Sent! Police are on the way to your location.';
+
+                            // Reset button visual after success
+                            setTimeout(() => {
+                                btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg> Send SOS';
+                                btn.classList.remove('opacity-80', 'cursor-not-allowed', 'pointer-events-none');
+                                setTimeout(() => { statusDiv.classList.add('hidden'); }, 5000);
+                            }, 2000);
+
+                        } catch (error) {
+                            statusDiv.className = 'text-center sm:text-left mt-2 block text-red-600 font-bold';
+                            statusDiv.textContent = 'Failed to send alert: ' + error.message;
+                            resetBtn();
+                        }
+                    },
+                    (error) => {
+                        let msg = "Location access denied.";
+                        if (error.code === 2) msg = "Location unavailable.";
+                        if (error.code === 3) msg = "Location request timeout.";
+
+                        // Fallback: Send without precise location (or prompt manual entry) for demo purposes
+                        statusDiv.className = 'text-center sm:text-left mt-2 block text-yellow-600 font-medium whitespace-pre-wrap';
+                        statusDiv.textContent = `GPS Error: ${msg}\nSending SOS with approximate network location...`;
+
+                        // Fake a request for demo since browser might block geolocation without HTTPS
+                        setTimeout(async () => {
+                            try {
+                                await apiCall('/sos', 'POST', { latitude: 0, longitude: 0 });
+                                statusDiv.className = 'text-center sm:text-left mt-2 block text-green-600 font-bold';
+                                statusDiv.textContent = 'Emergency Alert Sent (Location disabled). Contacting nearest unit.';
+                            } catch (e) {
+                                statusDiv.className = 'text-center sm:text-left mt-2 block text-red-600 font-bold';
+                                statusDiv.textContent = 'Critical Error: Could not reach servers.';
+                            }
+                            resetBtn();
+                        }, 1500);
+                    },
+                    { timeout: 10000 }
+                );
+            } else {
+                statusDiv.className = 'text-center sm:text-left mt-2 block text-red-600 font-bold';
+                statusDiv.textContent = "Geolocation is not supported by this browser.";
+                resetBtn();
+            }
+
+            function resetBtn() {
+                setTimeout(() => {
+                    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg> Send SOS';
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed', 'pointer-events-none');
+                }, 3000);
+            }
+        });
+
+    </script>
+</body>
+
+</html>

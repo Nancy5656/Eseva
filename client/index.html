@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cop-Friendly eSeva | Digital Policing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        police: {
+                            blue: '#1e3a8a',
+                            gold: '#fbbf24',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark min-h-screen flex flex-col items-center justify-center relative overflow-hidden text-slate-200">
+    
+    <!-- Animated Breathing Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Floating Geometric Decals -->
+    <div class="absolute top-[10%] left-[15%] w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl floating"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-48 h-48 bg-fuchsia-600/20 rounded-full blur-3xl floating-delayed"></div>
+    <div class="absolute top-[60%] left-[5%] w-24 h-24 bg-purple-600/30 rounded-full blur-xl floating" style="animation-delay: 1s"></div>
+
+    <div class="w-full max-w-4xl p-8 animate-fade-in z-10 glass rounded-3xl text-center">
+        <div class="flex justify-center mb-6">
+            <!-- Simulated Logo -->
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-700 to-blue-900 rounded-full flex items-center justify-center shadow-xl border-2 border-police-gold/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-police-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+        </div>
+        
+        <h1 class="text-5xl md:text-6xl font-black text-white mb-4 tracking-tight" style="text-shadow: 0 0 15px rgba(255,255,255,0.3)">Cop-Friendly <span class="text-gradient-gold">eSeva</span></h1>
+        <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto font-medium">Bridging the gap between citizens and law enforcement. A modern digital portal for filing complaints, tracking status, and accessing emergency services.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <a href="login.html" class="group block p-8 rounded-2xl glass hover:bg-white/10 hover-lift border border-slate-700 hover:border-cyan-400">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">Citizen Portal</h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cyan-400 group-hover:translate-x-2 transition-transform drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </div>
+                <p class="text-slate-300 text-left text-sm font-medium">File complaints, manage traffic fines, and access the emergency SOS system.</p>
+            </a>
+
+            <a href="#" onclick="openPoliceLogin()" class="group block p-8 rounded-2xl glass hover:bg-white/10 hover-lift border border-slate-700 hover:border-pink-500">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-white group-hover:text-pink-400 transition-colors">Police Portal</h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-pink-500 group-hover:translate-x-2 transition-transform drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </div>
+                <p class="text-slate-300 text-left text-sm font-medium">Admin dashboard to manage, update, and resolve citizen complaints efficiently.</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Police Password Modal -->
+    <div id="policeModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-50 flex items-center justify-center p-4">
+        <div class="glass rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all border border-pink-500/30 animate-fade-in relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-pink-600/20 blur-3xl rounded-full"></div>
+            <div class="p-8 text-center relative z-10 border-b border-white/10">
+                <div class="w-20 h-20 bg-gradient-to-br from-purple-700 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl border border-white/20 transform rotate-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-white tracking-widest uppercase">Police Auth</h3>
+                <p class="text-sm text-cyan-200 mt-2 font-medium">Secured Node Access</p>
+            </div>
+            <div class="p-8 relative z-10">
+                <div id="policeError" class="hidden bg-red-900/50 border border-red-500 text-red-200 p-3 rounded-lg text-sm mb-4 backdrop-blur-sm"></div>
+                <div class="mb-6">
+                    <label for="policePassword" class="block text-sm font-bold text-slate-300 mb-2 uppercase tracking-wide">Access Password</label>
+                    <input type="password" id="policePassword" class="input-field py-4 text-lg text-center tracking-widest" placeholder="••••••••" autofocus>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="closePoliceModal()" class="flex-1 px-4 py-3 text-slate-200 bg-white/10 hover:bg-white/20 rounded-xl font-bold transition-colors backdrop-blur-sm border border-white/5">Cancel</button>
+                    <button onclick="verifyPolicePassword()" class="flex-1 px-4 py-3 btn-primary !rounded-xl">Decrypt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user is already logged in and redirect
+        document.addEventListener('DOMContentLoaded', () => {
+            const policeAuth = localStorage.getItem('policeAuth');
+            if (policeAuth === 'true') {
+                window.location.href = 'police-dashboard.html';
+                return;
+            }
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+            if (token && role) {
+                if (role === 'admin') {
+                    window.location.href = 'police-dashboard.html';
+                } else {
+                    window.location.href = 'citizen-dashboard.html';
+                }
+            }
+        });
+
+        function openPoliceLogin() {
+            document.getElementById('policeModal').classList.remove('hidden');
+            document.getElementById('policePassword').value = '';
+            document.getElementById('policeError').classList.add('hidden');
+            setTimeout(() => document.getElementById('policePassword').focus(), 100);
+        }
+
+        function closePoliceModal() {
+            document.getElementById('policeModal').classList.add('hidden');
+        }
+
+        function verifyPolicePassword() {
+            const password = document.getElementById('policePassword').value;
+            const errorEl = document.getElementById('policeError');
+
+            if (password === 'POLICE@1234') {
+                localStorage.setItem('policeAuth', 'true');
+                localStorage.setItem('role', 'admin');
+                window.location.href = 'police-dashboard.html';
+            } else {
+                errorEl.textContent = 'Incorrect password. Access denied.';
+                errorEl.classList.remove('hidden');
+                document.getElementById('policePassword').value = '';
+                document.getElementById('policePassword').focus();
+            }
+        }
+
+        // Allow Enter key to submit
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !document.getElementById('policeModal').classList.contains('hidden')) {
+                verifyPolicePassword();
+            }
+            if (e.key === 'Escape' && !document.getElementById('policeModal').classList.contains('hidden')) {
+                closePoliceModal();
+            }
+        });
+    </script>
+</body>
+</html>
